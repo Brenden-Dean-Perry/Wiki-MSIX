@@ -2,6 +2,8 @@
 
 Scripts and a pipeline skeleton for building, signing and publishing. **All code here is untested starting material.** Adapt paths, names and secrets to your project.
 
+> For a full tag-to-release pipeline on GitHub (draft releases, environments, feed on GitHub), see [13](13-github-releases.md).
+
 ## Pipeline stages
 
 ```

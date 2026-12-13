@@ -30,6 +30,7 @@ You do **not** need Visual Studio or .NET to produce MSIX.
 | 10 | [Alternatives](10-alternatives.md) | winget, MSI, self-update, Store |
 | 11 | [Language-specific notes](11-language-notes.md) | Rust, Go, Python, .NET, C/C++, Node, Java |
 | 12 | [Reference](12-reference.md) | Glossary, links, verification status, open questions |
+| 13 | [GitHub Releases and automated deployment](13-github-releases.md) | Tag-to-update pipeline with GitHub Actions and Releases, hosting options, a test to run first |
 
 ## The 60-second summary
 

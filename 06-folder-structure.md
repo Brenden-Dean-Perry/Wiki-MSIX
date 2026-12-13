@@ -87,6 +87,17 @@ Why versioned folders:
 
 The `MainPackage` / `MainBundle` `Uri` in the root `myapp.appinstaller` points into the newest `releases/<version>/` folder. Keep the **top-level `Uri` attribute** pointing at the root `myapp.appinstaller`, and never rename or move that file after users have installed from it.
 
+### GitHub Releases as the feed
+
+When using GitHub Releases (see [13](13-github-releases.md)), each release is the "versioned folder":
+
+```
+Release v1.2.3
+├─ MyApp_1.2.3.45.msixbundle
+├─ myapp.appinstaller          # fetched via .../releases/latest/download/myapp.appinstaller
+└─ SHA256SUMS.txt
+```
+
 ## 4. Naming conventions
 
 | Item | Convention |

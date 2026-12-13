@@ -70,6 +70,12 @@ Get-AuthenticodeSignature .\MyTool_1.0.0.0_x64.msix
 signtool verify /pa /v .\MyTool_1.0.0.0_x64.msix
 ```
 
+## Cloud signing and SmartScreen
+
+- Microsoft's cloud code-signing service is called **Artifact Signing** (formerly Trusted Signing); a GitHub Action (`Azure/artifact-signing-action`) exists for Windows runners. Check current eligibility, regions and pricing. The earlier name is from memory.
+- Microsoft's distribution notes say EV certificates no longer give instant SmartScreen bypass; SmartScreen reputation is now hash-based and builds over time for OV and EV alike. Expect new releases to take time to build reputation.
+- See [13](13-github-releases.md) for signing inside GitHub Actions.
+
 ## Store distribution
 
 If you publish through the Microsoft Store, the Store signs the package. You can skip distributing your own certificate. Store submission has its own requirements (identity reservation, certification, justification for restricted capabilities such as `runFullTrust`).

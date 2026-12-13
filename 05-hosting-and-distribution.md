@@ -26,7 +26,9 @@ An `.appinstaller` feed is just static files in a location Windows can reach. Ch
 
 - The server must send **`Content-Length`**, and support **HTTP/1.1 byte-range requests**.
 - URLs inside the `.appinstaller` must **exactly match** the real hosted locations.
-- Vanity or redirecting URLs have caused errors. Microsoft's troubleshooting page notes vanity URLs are not supported. Whether redirecting hosts such as GitHub Releases work is **unverified**: test before relying on them.
+- Vanity or redirecting URLs have caused errors. Microsoft's troubleshooting page notes vanity URLs are not supported. Whether redirecting hosts such as GitHub Releases work is **unverified**: test before relying on them. See [13](13-github-releases.md) for a test procedure and for GitHub Pages / Releases topologies.
+- Microsoft's troubleshooting guide says GitHub Pages and Azure Static Web Apps may need explicit MIME configuration or a custom hosting solution for these file types.
+- `Content-Length` must be present on **both GET and HEAD** responses.
 
 Missing or wrong headers typically produce generic errors such as `0x80072F76` or "App installation failed."
 

@@ -47,7 +47,17 @@ What was checked against Microsoft documentation (via web search, December 2026)
 | Whether GitHub Releases (redirecting asset URLs) works as a feed host | **Unverified**: test |
 | Whether `winapp` generates `.appinstaller` files | **Not found** in the docs reviewed |
 | Visual Studio packaging project with a non-.NET exe | **Unverified** |
-| Names and eligibility of Microsoft's cloud code-signing service | **Unverified**: check current docs |
+| Microsoft's cloud signing service is "Artifact Signing" with a GitHub Action (Windows runners only) | Verified (name and action); eligibility and pricing **unverified** |
+| `releases/latest/download/<asset>` link form for release assets | Verified (GitHub docs) |
+| GitHub Pages/Static Web Apps may need explicit MIME configuration for MSIX types | Verified (Microsoft troubleshooting guide) |
+| `Content-Length` required on GET and HEAD | Verified (Microsoft troubleshooting guide) |
+| `microsoft/setup-winapp` GitHub Action exists | Seen in a skill listing; **confirm** in its repo |
+| Whether App Installer follows GitHub Releases redirects and accepts its headers | **Unverified**: run the test in [13](13-github-releases.md) |
+| GitHub Pages serves `.msix` / `.appinstaller` with the right `Content-Type` | **Unverified**: `curl -I` test |
+| "Latest release" excludes drafts and prereleases; drafts are not public | Standard GitHub behavior; not re-verified here |
+| Windows ARM64 hosted runners exist | Seen in runner-images listing; confirm availability for your plan |
+| Changing the `.appinstaller` URI between versions redirects to the old URI | From a 2019 MSDN Magazine article; **not re-verified** |
+| EV certificates no longer bypass SmartScreen | Microsoft distribution notes |
 | Language-specific build flags (Section 11) | General knowledge; verify with your toolchain |
 
 ## Open questions to answer with a test
@@ -80,6 +90,13 @@ Microsoft documentation:
 - `winapp` CLI packaging guide: https://learn.microsoft.com/windows/apps/dev-tools/winapp-cli/guides/packaging-cli
 - `winapp` CLI repository: https://github.com/microsoft/winappcli
 - winget upgrade: https://learn.microsoft.com/windows/package-manager/winget/upgrade
+
+GitHub and CI:
+
+- Linking to releases (`latest/download`): https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases
+- Microsoft sample CI/CD for desktop apps with GitHub Actions: https://github.com/microsoft/github-actions-for-desktop-apps
+- Artifact Signing GitHub Action: https://github.com/Azure/artifact-signing-action
+- Auto-update and repair settings (newer builds): https://learn.microsoft.com/windows/msix/app-installer/auto-update-and-repair--overview
 
 Other:
 
